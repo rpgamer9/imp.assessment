@@ -1,0 +1,30 @@
+# Laravel
+laravel-app/vendor/
+laravel-app/.env
+laravel-app/storage/*.key
+laravel-app/public/storage
+
+# Django  
+django-app/__pycache__/
+django-app/*/__pycache__/
+django-app/venv/
+django-app/.env
+django-app/db.sqlite3
+django-app/staticfiles/
+
+# Next.js
+nextjs-app/node_modules/
+nextjs-app/.next/
+nextjs-app/out/
+nextjs-app/.env
+
+# Docker
+docker-compose.override.yml
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

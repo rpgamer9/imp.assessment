@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="flex justify-center">
+    <div class="card bg-base-100 shadow-xl w-96">
+        <div class="card-body">
+            <h2 class="card-title justify-center text-2xl mb-4">Register</h2>
+            
+            <form method="POST" class="space-y-4">
+                {% csrf_token %}
+                
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text">Username</span>
+                    </label>
+                    <input type="text" name="username" placeholder="Enter username" class="input input-bordered" required>
+                </div>
+                
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text">Email</span>
+                    </label>
+                    <input type="email" name="email" placeholder="Enter email" class="input input-bordered" required>
+                </div>
+                
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text">Password</span>
+                    </label>
+                    <input type="password" name="password" placeholder="Enter password" class="input input-bordered" required>
+                </div>
+                
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text">Confirm Password</span>
+                    </label>
+                    <input type="password" name="password2" placeholder="Confirm password" class="input input-bordered" required>
+                </div>
+                
+                <div class="form-control mt-6">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </div>
+            </form>
+            
+            <div class="text-center mt-4">
+                <span class="text-sm">
+                    Already have an account? <a href="{% url 'login' %}" class="link link-primary">Login here</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

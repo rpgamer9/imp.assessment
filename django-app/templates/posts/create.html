@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Post{% endblock %}
+
+{% block content %}
+<div class="card bg-base-100 shadow-xl">
+    <div class="card-body">
+        <h1 class="card-title text-3xl mb-6">Create New Post</h1>
+        
+        <form method="POST" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="form-control">
+                <label class="label">
+                    <span class="label-text text-lg font-semibold">Title</span>
+                </label>
+                <input type="text" name="title" placeholder="Enter post title..." class="input input-bordered input-lg" required>
+            </div>
+            
+            <div class="form-control">
+                <label class="label">
+                    <span class="label-text text-lg font-semibold">Content</span>
+                </label>
+                <textarea name="content" placeholder="Write your post content here..." class="textarea textarea-bordered h-64 textarea-lg" required></textarea>
+            </div>
+            
+            <div class="form-control mt-6">
+                <div class="flex gap-4 justify-end">
+                    <a href="{% url 'posts' %}" class="btn btn-ghost">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Create Post</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

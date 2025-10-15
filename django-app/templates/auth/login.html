@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="flex justify-center">
+    <div class="card bg-base-100 shadow-xl w-96">
+        <div class="card-body">
+            <h2 class="card-title justify-center text-2xl mb-4">Login</h2>
+            
+            <form method="POST" class="space-y-4">
+                {% csrf_token %}
+                
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text">Username</span>
+                    </label>
+                    <input type="text" name="username" placeholder="Enter username" class="input input-bordered" required>
+                </div>
+                
+                <div class="form-control">
+                    <label class="label">
+                        <span class="label-text">Password</span>
+                    </label>
+                    <input type="password" name="password" placeholder="Enter password" class="input input-bordered" required>
+                </div>
+                
+                <div class="form-control mt-6">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </div>
+            </form>
+            
+            <div class="text-center mt-4">
+                <span class="text-sm">
+                    Don't have an account? <a href="{% url 'register' %}" class="link link-primary">Register here</a>
+                </span>
+            </div>
+
+            <div class="mt-4 p-4 bg-base-300 rounded-lg">
+                <h3 class="font-bold text-sm mb-2">Note:</h3>
+                <p class="text-xs">Please register first if you don't have an account</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
